@@ -100,7 +100,7 @@ public class TGClassLoader implements TGResourceLoader {
 	public void addPaths(File folder){
 		if(folder != null && folder.exists() && folder.isDirectory()){
 			String[] files = folder.list();
-			for (String file : files) {
+			for( String file : files ){
 				try {
 					this.addPath((folder.getAbsolutePath() + File.separator + file));
 				} catch (Throwable throwable) {

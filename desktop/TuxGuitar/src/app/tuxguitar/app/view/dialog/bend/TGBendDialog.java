@@ -339,14 +339,14 @@ public class TGBendDialog {
 
 	protected float getX(float pointX){
 		float currPointX = -1;
-		for (int j : this.x) {
+		for( int xx : this.x ){
 			if(currPointX < 0){
-				currPointX = j;
+				currPointX = xx;
 			}else{
 				float distanceX = Math.abs(pointX - currPointX);
-				float currDistanceX = Math.abs(pointX - j);
+				float currDistanceX = Math.abs(pointX - xx);
 				if( currDistanceX < distanceX ){
-					currPointX = j;
+					currPointX = xx;
 				}
 			}
 		}
@@ -355,14 +355,14 @@ public class TGBendDialog {
 
 	protected float getY(float pointY){
 		float currPointY = -1;
-		for (int j : this.y) {
+		for( int yy : this.y ){
 			if( currPointY < 0 ){
-				currPointY = j;
+				currPointY = yy;
 			}else{
 				float distanceX = Math.abs(pointY - currPointY);
-				float currDistanceX = Math.abs(pointY - j);
+				float currDistanceX = Math.abs(pointY - yy);
 				if( currDistanceX < distanceX){
-					currPointY = j;
+					currPointY = yy;
 				}
 			}
 		}

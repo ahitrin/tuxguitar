@@ -341,7 +341,7 @@ public class TGTremoloBarDialog{
 
 	private float getX(float pointX){
 		float currPointX = -1;
-		for (int xx : this.x) {
+		for( int xx : this.x ){
 			if( currPointX < 0){
 				currPointX = xx;
 			}else{
@@ -357,7 +357,7 @@ public class TGTremoloBarDialog{
 
 	private float getY(float pointY){
 		float currPointY = -1;
-		for(int yy : this.y){
+		for( int yy : this.y ){
 			if( currPointY < 0){
 				currPointY = yy;
 			}else{

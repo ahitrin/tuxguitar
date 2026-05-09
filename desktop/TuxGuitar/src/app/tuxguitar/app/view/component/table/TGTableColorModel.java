@@ -65,8 +65,8 @@ public class TGTableColorModel {
 
 		// (re)define colors (override defaults by user parameter if relevant)
 		if (this.colors!=null) {
-			for (UIColor color : this.colors) {
-				if (color != null) {
+			for( UIColor color : this.colors ){
+				if( color != null ){
 					color.dispose();
 				}
 			}

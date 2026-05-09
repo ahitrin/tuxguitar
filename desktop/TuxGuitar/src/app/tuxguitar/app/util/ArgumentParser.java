@@ -39,9 +39,9 @@ public class ArgumentParser {
 	}
 
 	private void checkHelp(){
-		for (String argument : this.arguments) {
-			for (String s : OPTION_HELP) {
-				if (argument.equals(s)) {
+		for( String argument : this.arguments ){
+			for( String s : OPTION_HELP ){
+				if( argument.equals(s) ){
 					print("usage: TuxGuitar [file]");
 					print("Options:");
 					print("	-h, --help                 Show help options");
@@ -56,9 +56,9 @@ public class ArgumentParser {
 	}
 
 	private void checkVersion(){
-		for (String argument : this.arguments) {
-			for (String s : OPTION_VERSION) {
-				if (argument.equals(s)) {
+		for( String argument : this.arguments ){
+			for( String s : OPTION_VERSION ){
+				if( argument.equals(s) ){
 					print(TGApplication.NAME + " - " + TGVersion.CURRENT.getVersion());
 
 					this.processAndExit = true;
@@ -68,9 +68,9 @@ public class ArgumentParser {
 	}
 
 	private void checkSystemInfo(){
-		for (String argument : this.arguments) {
-			for (String s : OPTION_JRE_INFO) {
-				if (argument.equals(s)) {
+		for( String argument : this.arguments ){
+			for( String s : OPTION_JRE_INFO ){
+				if( argument.equals(s) ){
 					print("System Info:");
 					print("-> OS-Name:           " + System.getProperty("os.name"));
 					print("-> OS-Arch:           " + System.getProperty("os.arch"));
@@ -91,10 +91,10 @@ public class ArgumentParser {
 	}
 
 	private void checkProperties(){
-		for (String argument : this.arguments) {
+		for( String argument : this.arguments ){
 			int indexKey = argument.indexOf("-D");
 			int indexValue = argument.indexOf("=");
-			if (indexKey == 0 && indexValue > indexKey && (indexValue + 1) < argument.length()) {
+			if( indexKey == 0 && indexValue > indexKey && (indexValue + 1) < argument.length() ){
 				String key = argument.substring(2, indexValue);
 				String value = argument.substring(indexValue + 1);
 				if( key != null && key.length() > 0 && value != null && value.length() > 0){
@@ -109,8 +109,8 @@ public class ArgumentParser {
 		if( propertyUrl != null && makeURL( propertyUrl ) ){
 			return;
 		}
-		for (String argument : this.arguments) {
-			if (makeURL(argument)) {
+		for( String argument : this.arguments ){
+			if( makeURL(argument) ){
 				return;
 			}
 		}

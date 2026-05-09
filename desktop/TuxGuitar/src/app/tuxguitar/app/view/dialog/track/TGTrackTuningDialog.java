@@ -765,7 +765,7 @@ public class TGTrackTuningDialog {
 		//check the tuning of strings
 		for (TGString oldString : oldStrings) {
 			boolean stringExists = false;
-			for (TGString newString : newStrings) {
+			for( TGString newString : newStrings ){
 				if(newString.isEqual(oldString)){
 					stringExists = true;
 				}

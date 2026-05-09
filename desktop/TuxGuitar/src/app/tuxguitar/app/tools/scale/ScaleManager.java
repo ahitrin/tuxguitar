@@ -61,7 +61,7 @@ public class ScaleManager {
 			getScale().clear();
 			ScaleInfo info = this.scales.get(scaleIndex);
 			String[] keys = info.getKeys().split(KEY_SEPARATOR);
-			for (String key : keys) {
+			for( String key : keys ){
 				int note = (Integer.parseInt(key) - 1);
 				if( note >= 0 && note < 12 ){
 					getScale().setNote(note,true);

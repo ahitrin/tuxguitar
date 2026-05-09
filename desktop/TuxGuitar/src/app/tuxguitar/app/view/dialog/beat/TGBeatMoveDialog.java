@@ -63,7 +63,7 @@ public class TGBeatMoveDialog {
 
 		final UISelectItem<Integer>[] moveDirections = this.createMoveDirections();
 		final UIDropDownSelect<Integer> directionCombo = uiFactory.createDropDownSelect(direction);
-		for (UISelectItem<Integer> moveDirection : moveDirections) {
+		for( UISelectItem<Integer> moveDirection : moveDirections ){
 			directionCombo.addItem(moveDirection);
 		}
 		directionCombo.setSelectedItem(moveDirections[0]);
@@ -101,7 +101,7 @@ public class TGBeatMoveDialog {
 
 		final UISelectItem<Integer>[] moveDurations = this.createMoveDurations();
 		final UIDropDownSelect<Integer> duration1Combo = uiFactory.createDropDownSelect(move1);
-		for (UISelectItem<Integer> moveDuration : moveDurations) {
+		for( UISelectItem<Integer> moveDuration : moveDurations ){
 			duration1Combo.addItem(moveDuration);
 		}
 		duration1Combo.setSelectedValue(TGDuration.WHOLE);
@@ -138,7 +138,7 @@ public class TGBeatMoveDialog {
 		move2Controls.add( duration2Label );
 
 		final UIDropDownSelect<Integer> duration2Combo = uiFactory.createDropDownSelect(move2);
-		for (UISelectItem<Integer> moveDuration : moveDurations) {
+		for( UISelectItem<Integer> moveDuration : moveDurations ){
 			duration2Combo.addItem(moveDuration);
 		}
 		duration2Combo.setSelectedValue(TGDuration.QUARTER);
@@ -152,7 +152,7 @@ public class TGBeatMoveDialog {
 
 		final UISelectItem<boolean[]>[] moveDurationTypes = this.createMoveDurationTypes();
 		final UIDropDownSelect<boolean[]> type2Combo = uiFactory.createDropDownSelect(move2);
-		for (UISelectItem<boolean[]> moveDurationType : moveDurationTypes) {
+		for( UISelectItem<boolean[]> moveDurationType : moveDurationTypes ){
 			type2Combo.addItem(moveDurationType);
 		}
 		type2Combo.setSelectedItem(moveDurationTypes[0]);
@@ -166,7 +166,7 @@ public class TGBeatMoveDialog {
 
 		final UISelectItem<int[]>[] moveDivisionTypes = this.createDivisionTypes();
 		final UIDropDownSelect<int[]> division2Combo = uiFactory.createDropDownSelect(move2);
-		for (UISelectItem<int[]> moveDivisionType : moveDivisionTypes) {
+		for( UISelectItem<int[]> moveDivisionType : moveDivisionTypes ){
 			division2Combo.addItem(moveDivisionType);
 		}
 		division2Combo.setSelectedItem(moveDivisionTypes[0]);

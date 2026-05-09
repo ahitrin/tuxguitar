@@ -226,7 +226,7 @@ public class EditorKit {
 
 		int minFret = -1;
 		TGString stringForValue = null;
-		for (TGString string : strings) {
+		for( TGString string : strings ){
 			int fret = value - string.getValue();
 			if((fret >= 0) && (minFret < 0 || fret < minFret)){
 				stringForValue = string;

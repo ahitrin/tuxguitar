@@ -65,7 +65,7 @@ public class LanguageOption extends TGSettingsOption {
 	protected List<LanguageItem> getLanguageItems(String[] languages){
 		List<LanguageItem> list = new ArrayList<LanguageItem>();
 		if( languages != null ){
-			for (String language : languages) {
+			for( String language : languages ){
 				list.add(new LanguageItem(language, TuxGuitar.getProperty("locale." + language)));
 			}
 			Collections.sort(list, new Comparator<LanguageItem>() {
@@ -91,7 +91,7 @@ public class LanguageOption extends TGSettingsOption {
 							// Load default item
 							loadTableItem(TuxGuitar.getProperty("locale.default"), new String(), true);
 
-							for (LanguageItem item : languages) {
+							for( LanguageItem item : languages ){
 								loadTableItem(item.getValue(),item.getKey(),(language != null && item.getKey().equals( language )));
 							}
 

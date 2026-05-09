@@ -28,7 +28,7 @@ public class TGActionIdList {
 	}
 
 	public void addActionIds(String[] actionIds){
-		for (String actionId : actionIds) {
+		for( String actionId : actionIds ){
 			this.addActionId(actionId);
 		}
 	}

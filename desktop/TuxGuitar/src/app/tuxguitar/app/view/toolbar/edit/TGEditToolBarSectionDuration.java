@@ -232,7 +232,7 @@ public class TGEditToolBarSectionDuration extends TGEditToolBarSection {
 
 
 	private void updateDivisionTypeMenuItems(TGDivisionType selection, boolean running) {
-		for (UIMenuCheckableItem uiMenuItem : this.divisionTypeMenuItems) {
+		for( UIMenuCheckableItem uiMenuItem : this.divisionTypeMenuItems ){
 			TGDivisionType divisionType = uiMenuItem.getData(TGDivisionType.class.getName());
 			uiMenuItem.setChecked(divisionType.isEqual(selection));
 		}

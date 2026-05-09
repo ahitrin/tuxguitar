@@ -109,7 +109,7 @@ public class SkinOption extends TGSettingsOption{
 				SkinOption.this.skins = new ArrayList<SkinInfo>();
 				String[] skinNames = TGFileUtils.getFileNames(getViewContext().getContext(), "skins");
 				if( skinNames != null ){
-					for (String skinName : skinNames) {
+					for( String skinName : skinNames ){
 						TGProperties properties = TGSkinManager.getInstance(getViewContext().getContext()).getSkinInfo(skinName);
 						SkinInfo info = new SkinInfo(skinName);
 						info.setName(TGPropertiesUtil.getStringValue(properties, "name",info.getSkin()));

@@ -99,8 +99,8 @@ public class TGDocumentFileManager {
 					if(format.getSupportedFormats() != null){
 						String[] supportedFormats = format.getSupportedFormats();
 						if( supportedFormats != null && supportedFormats.length > 0 ){
-							for (String supportedFormat : supportedFormats) {
-								if (fileExtension.equals("." + supportedFormat)) {
+							for( String supportedFormat : supportedFormats ){
+								if( fileExtension.equals("." + supportedFormat) ){
 									return file;
 								}
 							}

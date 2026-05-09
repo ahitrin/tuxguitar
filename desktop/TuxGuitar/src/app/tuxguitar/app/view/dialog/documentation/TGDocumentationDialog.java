@@ -85,7 +85,7 @@ public class TGDocumentationDialog {
 
 	private void copyTemporalResources( String dstPath , String resourcePath, String[] resources ) throws Throwable{
 		if( resources != null ){
-			for (String res : resources) {
+			for( String res : resources ){
 				File file = new File(dstPath + File.separator + res);
 				file.getParentFile().mkdirs();
 				String resource = (resourcePath + "/" + res);
