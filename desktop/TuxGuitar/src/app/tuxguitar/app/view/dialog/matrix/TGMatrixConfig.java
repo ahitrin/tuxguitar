@@ -154,8 +154,8 @@ public class TGMatrixConfig {
 
 	protected void dispose(UIResource[] resources){
 		if(resources != null){
-			for(int i = 0; i < resources.length; i ++){
-				dispose(resources[i]);
+			for (UIResource resource : resources) {
+				dispose(resource);
 			}
 		}
 	}

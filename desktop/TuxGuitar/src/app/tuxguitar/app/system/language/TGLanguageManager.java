@@ -71,8 +71,8 @@ public class TGLanguageManager {
 
 	private boolean isSupportedLanguage(String lang){
 		if(lang != null && lang.length() > 0 && this.languages != null){
-			for(int i = 0 ; i < this.languages.length; i ++){
-				if(this.languages[i].equals(lang)){
+			for (String language : this.languages) {
+				if (language.equals(lang)) {
 					return true;
 				}
 			}
@@ -92,12 +92,12 @@ public class TGLanguageManager {
 		String[] fileNames = TGFileUtils.getFileNames(this.context, "lang");
 		if( fileNames != null ){
 			// now iterate over them
-			for(int i = 0;i < fileNames.length;i++){
-				if (fileNames[i].indexOf("messages_") == 0){
-					int prefixIndex = fileNames[i].indexOf(PREFIX + "_");
-					int extensionIndex = fileNames[i].indexOf(EXTENSION);
+			for (String fileName : fileNames) {
+				if (fileName.indexOf("messages_") == 0) {
+					int prefixIndex = fileName.indexOf(PREFIX + "_");
+					int extensionIndex = fileName.indexOf(EXTENSION);
 					if(prefixIndex == 0 && extensionIndex > (PREFIX + "_").length()){
-						availableList.add( fileNames[i].substring( (PREFIX + "_").length() , extensionIndex ) );
+						availableList.add(fileName.substring((PREFIX + "_").length(), extensionIndex));
 					}
 				}
 			}

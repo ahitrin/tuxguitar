@@ -214,8 +214,8 @@ public class TGMatrixEditor implements TGEventListener {
 		this.createToolItemLayout(this.gridsLabel, ++column, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_CENTER, false, false);
 
 		final UIDropDownSelect<Integer> divisionsCombo = uiFactory.createDropDownSelect(this.toolbar);
-		for(int i = 0; i < DIVISIONS.length; i ++){
-			divisionsCombo.addItem(new UISelectItem<Integer>(Integer.toString(DIVISIONS[i]), DIVISIONS[i]));
+		for (int division : DIVISIONS) {
+			divisionsCombo.addItem(new UISelectItem<Integer>(Integer.toString(division), division));
 		}
 		divisionsCombo.setSelectedValue(this.grids > 0 ? this.grids : null);
 		divisionsCombo.addSelectionListener(new UISelectionListener() {
@@ -396,8 +396,8 @@ public class TGMatrixEditor implements TGEventListener {
 				UIImage auxImage = uiFactory.createImage(1f, 1f);
 				UIPainter auxPainter = auxImage.createPainter();
 				auxPainter.setFont(this.config.getFont());
-				for(int i = 0; i < names.length;i ++){
-					float fmWidth = auxPainter.getFMWidth(names[i]);
+				for (String name : names) {
+					float fmWidth = auxPainter.getFMWidth(name);
 					if( fmWidth > minimumNameWidth ){
 						minimumNameWidth = fmWidth;
 					}
@@ -621,8 +621,7 @@ public class TGMatrixEditor implements TGEventListener {
 			TGMeasure measure = getMeasure();
 
 			List<TGString> strings = measure.getTrack().getStrings();
-			for(int i = 0;i < strings.size();i ++){
-				TGString string = strings.get(i);
+			for (TGString string : strings) {
 				if(value >= string.getValue()){
 					boolean emptyString = true;
 
@@ -693,8 +692,8 @@ public class TGMatrixEditor implements TGEventListener {
 	private int loadGrids(){
 		int grids = TuxGuitar.getInstance().getConfig().getIntegerValue(TGConfigKeys.MATRIX_GRIDS);
 		// check if is valid value
-		for(int i = 0 ; i < DIVISIONS.length ; i ++ ){
-			if(grids == DIVISIONS[i]){
+		for (int division : DIVISIONS) {
+			if (grids == division) {
 				return grids;
 			}
 		}

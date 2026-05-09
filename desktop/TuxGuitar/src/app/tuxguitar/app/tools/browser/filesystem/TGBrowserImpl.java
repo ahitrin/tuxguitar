@@ -78,8 +78,8 @@ public class TGBrowserImpl implements TGBrowser {
 			File file = ((this.element != null)?this.element.getFile():this.root);
 			if( file.exists() && file.isDirectory() ){
 				File[] files = file.listFiles();
-				for(int i = 0; i < files.length;i ++){
-					elements.add(new TGBrowserElementImpl(this.element,files[i]));
+				for (File value : files) {
+					elements.add(new TGBrowserElementImpl(this.element, value));
 				}
 			}
 			if( !elements.isEmpty() ){

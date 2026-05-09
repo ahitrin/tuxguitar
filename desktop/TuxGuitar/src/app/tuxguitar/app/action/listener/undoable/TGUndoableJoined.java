@@ -32,8 +32,8 @@ public class TGUndoableJoined extends TGUndoableEditBase{
 	public void redo(TGActionContext actionContext) throws TGCannotRedoException {
 		TablatureEditor.getInstance(getContext()).getTablature().getSelector().clearSelection();
 		int count = this.undoables.size();
-		for(int i = 0;i < count;i++){
-			TGUndoableEdit undoable = (TGUndoableEdit)this.undoables.get(i);
+		for(Object o : this.undoables){
+			TGUndoableEdit undoable = (TGUndoableEdit) o;
 			undoable.redo(actionContext);
 		}
 		this.undoableState.redo(actionContext);

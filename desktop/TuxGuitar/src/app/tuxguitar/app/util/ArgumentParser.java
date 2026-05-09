@@ -39,9 +39,9 @@ public class ArgumentParser {
 	}
 
 	private void checkHelp(){
-		for(int i = 0;i < this.arguments.length;i++){
-			for(int j = 0;j < OPTION_HELP.length;j++){
-				if(this.arguments[i].equals(OPTION_HELP[j])){
+		for (String argument : this.arguments) {
+			for (String s : OPTION_HELP) {
+				if (argument.equals(s)) {
 					print("usage: TuxGuitar [file]");
 					print("Options:");
 					print("	-h, --help                 Show help options");
@@ -56,9 +56,9 @@ public class ArgumentParser {
 	}
 
 	private void checkVersion(){
-		for(int i = 0;i < this.arguments.length;i++){
-			for(int j = 0;j < OPTION_VERSION.length;j++){
-				if(this.arguments[i].equals(OPTION_VERSION[j])){
+		for (String argument : this.arguments) {
+			for (String s : OPTION_VERSION) {
+				if (argument.equals(s)) {
 					print(TGApplication.NAME + " - " + TGVersion.CURRENT.getVersion());
 
 					this.processAndExit = true;
@@ -68,9 +68,9 @@ public class ArgumentParser {
 	}
 
 	private void checkSystemInfo(){
-		for(int i = 0;i < this.arguments.length;i++){
-			for(int j = 0;j < OPTION_JRE_INFO.length;j++){
-				if(this.arguments[i].equals(OPTION_JRE_INFO[j])){
+		for (String argument : this.arguments) {
+			for (String s : OPTION_JRE_INFO) {
+				if (argument.equals(s)) {
 					print("System Info:");
 					print("-> OS-Name:           " + System.getProperty("os.name"));
 					print("-> OS-Arch:           " + System.getProperty("os.arch"));
@@ -91,12 +91,12 @@ public class ArgumentParser {
 	}
 
 	private void checkProperties(){
-		for(int i = 0;i < this.arguments.length;i++){
-			int indexKey = this.arguments[i].indexOf("-D");
-			int indexValue = this.arguments[i].indexOf("=");
-			if(indexKey == 0 && indexValue > indexKey && (indexValue + 1) < this.arguments[i].length() ){
-				String key =  this.arguments[i].substring(2, indexValue);
-				String value =  this.arguments[i].substring( indexValue + 1 );
+		for (String argument : this.arguments) {
+			int indexKey = argument.indexOf("-D");
+			int indexValue = argument.indexOf("=");
+			if (indexKey == 0 && indexValue > indexKey && (indexValue + 1) < argument.length()) {
+				String key = argument.substring(2, indexValue);
+				String value = argument.substring(indexValue + 1);
 				if( key != null && key.length() > 0 && value != null && value.length() > 0){
 					System.setProperty( key, value);
 				}
@@ -109,8 +109,8 @@ public class ArgumentParser {
 		if( propertyUrl != null && makeURL( propertyUrl ) ){
 			return;
 		}
-		for(int i = 0;i < this.arguments.length;i++){
-			if(makeURL(this.arguments[i])){
+		for (String argument : this.arguments) {
+			if (makeURL(argument)) {
 				return;
 			}
 		}

@@ -52,8 +52,8 @@ public class TGFileUtils {
 			String custompath = System.getProperty(TG_CLASS_PATH);
 			if(custompath != null){
 				String[] paths = custompath.split(File.pathSeparator);
-				for(int i = 0; i < paths.length; i++){
-					TGClassLoader.getInstance(context).addPaths(new File(paths[i]));
+				for (String path : paths) {
+					TGClassLoader.getInstance(context).addPaths(new File(path));
 				}
 			}
 		}catch(Throwable throwable){
@@ -67,8 +67,8 @@ public class TGFileUtils {
 			String[] libraryPaths = libraryPath.split(File.pathSeparator);
 			String libraryPrefix = System.getProperty(TG_LIBRARY_PREFIX);
 			String libraryExtension = System.getProperty(TG_LIBRARY_EXTENSION);
-			for(int i = 0; i < libraryPaths.length; i++){
-				TGLibraryLoader.getInstance(context).loadLibraries(new File(libraryPaths[i]),libraryPrefix,libraryExtension);
+			for (String path : libraryPaths) {
+				TGLibraryLoader.getInstance(context).loadLibraries(new File(path), libraryPrefix, libraryExtension);
 			}
 		}
 	}

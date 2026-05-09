@@ -179,18 +179,18 @@ public class TGChordEditor {
 		// dibujo las cuerdas
 		painter.initPath();
 		painter.setAntialias(false);
-		for (int i = 0; i < this.strings.length; i++) {
-			painter.moveTo(this.strings[i], FRET_SPACING);
-			painter.lineTo(this.strings[i], FRET_SPACING + this.height);
+		for (int string : this.strings) {
+			painter.moveTo(string, FRET_SPACING);
+			painter.lineTo(string, FRET_SPACING + this.height);
 		}
 		painter.closePath();
 
 		// dibujo las cegillas
 		painter.initPath();
 		painter.setAntialias(false);
-		for (int i = 0; i < this.frets.length; i++) {
-			painter.moveTo(STRING_SPACING, this.frets[i]);
-			painter.lineTo(STRING_SPACING + this.width, this.frets[i]);
+		for (int j : this.frets) {
+			painter.moveTo(STRING_SPACING, j);
+			painter.lineTo(STRING_SPACING + this.width, j);
 		}
 		painter.closePath();
 

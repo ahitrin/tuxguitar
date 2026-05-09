@@ -63,8 +63,8 @@ public class TGBeatMoveDialog {
 
 		final UISelectItem<Integer>[] moveDirections = this.createMoveDirections();
 		final UIDropDownSelect<Integer> directionCombo = uiFactory.createDropDownSelect(direction);
-		for( int i = 0 ; i < moveDirections.length ; i ++ ){
-			directionCombo.addItem(moveDirections[i]);
+		for (UISelectItem<Integer> moveDirection : moveDirections) {
+			directionCombo.addItem(moveDirection);
 		}
 		directionCombo.setSelectedItem(moveDirections[0]);
 		directionLayout.set(directionCombo, 1, 2, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_FILL, true, true);
@@ -101,8 +101,8 @@ public class TGBeatMoveDialog {
 
 		final UISelectItem<Integer>[] moveDurations = this.createMoveDurations();
 		final UIDropDownSelect<Integer> duration1Combo = uiFactory.createDropDownSelect(move1);
-		for( int i = 0 ; i < moveDurations.length ; i ++ ){
-			duration1Combo.addItem( moveDurations[i] );
+		for (UISelectItem<Integer> moveDuration : moveDurations) {
+			duration1Combo.addItem(moveDuration);
 		}
 		duration1Combo.setSelectedValue(TGDuration.WHOLE);
 		move1Layout.set(duration1Combo, 2, 2, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_FILL, true, true);
@@ -138,8 +138,8 @@ public class TGBeatMoveDialog {
 		move2Controls.add( duration2Label );
 
 		final UIDropDownSelect<Integer> duration2Combo = uiFactory.createDropDownSelect(move2);
-		for( int i = 0 ; i < moveDurations.length ; i ++ ){
-			duration2Combo.addItem( moveDurations[i] );
+		for (UISelectItem<Integer> moveDuration : moveDurations) {
+			duration2Combo.addItem(moveDuration);
 		}
 		duration2Combo.setSelectedValue(TGDuration.QUARTER);
 		move2Layout.set(duration2Combo, 2, 2, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_FILL, true, true);
@@ -152,8 +152,8 @@ public class TGBeatMoveDialog {
 
 		final UISelectItem<boolean[]>[] moveDurationTypes = this.createMoveDurationTypes();
 		final UIDropDownSelect<boolean[]> type2Combo = uiFactory.createDropDownSelect(move2);
-		for( int i = 0 ; i < moveDurationTypes.length ; i ++ ){
-			type2Combo.addItem( moveDurationTypes[i] );
+		for (UISelectItem<boolean[]> moveDurationType : moveDurationTypes) {
+			type2Combo.addItem(moveDurationType);
 		}
 		type2Combo.setSelectedItem(moveDurationTypes[0]);
 		move2Layout.set(type2Combo, 3, 2, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_FILL, true, true);
@@ -166,8 +166,8 @@ public class TGBeatMoveDialog {
 
 		final UISelectItem<int[]>[] moveDivisionTypes = this.createDivisionTypes();
 		final UIDropDownSelect<int[]> division2Combo = uiFactory.createDropDownSelect(move2);
-		for( int i = 0 ; i < moveDivisionTypes.length ; i ++ ){
-			division2Combo.addItem( moveDivisionTypes[i] );
+		for (UISelectItem<int[]> moveDivisionType : moveDivisionTypes) {
+			division2Combo.addItem(moveDivisionType);
 		}
 		division2Combo.setSelectedItem(moveDivisionTypes[0]);
 		move2Layout.set(division2Combo, 4, 2, UITableLayout.ALIGN_FILL, UITableLayout.ALIGN_FILL, true, true);

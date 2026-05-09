@@ -301,8 +301,7 @@ public class TGChordRecognizer {
 		shellsort(unsortedProposals,2);
 
 		int firstNegative = 0;
-		for (int i=0; i<unsortedProposals.size(); i++) {
-			final Proposal current = unsortedProposals.get(i);
+		for (final Proposal current : unsortedProposals) {
 			if (firstNegative==0 && current.unusualGrade<0)
 				firstNegative=current.unusualGrade;
 
@@ -594,8 +593,8 @@ public class TGChordRecognizer {
 		/** does note exist in a chord? (found or not found) */
 		boolean isExisting(int value) {
 			int note = (value % 12);
-			for (int i=0; i<this.missingNotes.length; i++)
-				if (this.missingNotes[i] == note)
+			for (int missingNote : this.missingNotes)
+				if (missingNote == note)
 					return true;
 			return false;
 		}

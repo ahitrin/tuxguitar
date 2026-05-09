@@ -28,8 +28,8 @@ public class TGActionIdList {
 	}
 
 	public void addActionIds(String[] actionIds){
-		for(int i = 0 ; i < actionIds.length ; i ++){
-			this.addActionId(actionIds[i]);
+		for (String actionId : actionIds) {
+			this.addActionId(actionId);
 		}
 	}
 

@@ -341,14 +341,14 @@ public class TGTremoloBarDialog{
 
 	private float getX(float pointX){
 		float currPointX = -1;
-		for(int i = 0;i < this.x.length;i++){
+		for (int xx : this.x) {
 			if( currPointX < 0){
-				currPointX = this.x[i];
+				currPointX = xx;
 			}else{
 				float distanceX = Math.abs(pointX - currPointX);
-				float currDistanceX = Math.abs(pointX - this.x[i]);
+				float currDistanceX = Math.abs(pointX - xx);
 				if( currDistanceX < distanceX){
-					currPointX = this.x[i];
+					currPointX = xx;
 				}
 			}
 		}
@@ -357,14 +357,14 @@ public class TGTremoloBarDialog{
 
 	private float getY(float pointY){
 		float currPointY = -1;
-		for(int i = 0;i < this.y.length;i++){
+		for(int yy : this.y){
 			if( currPointY < 0){
-				currPointY = this.y[i];
+				currPointY = yy;
 			}else{
 				float distanceX = Math.abs(pointY - currPointY);
-				float currDistanceX = Math.abs(pointY - this.y[i]);
+				float currDistanceX = Math.abs(pointY - yy);
 				if( currDistanceX < distanceX){
-					currPointY = this.y[i];
+					currPointY = yy;
 				}
 			}
 		}

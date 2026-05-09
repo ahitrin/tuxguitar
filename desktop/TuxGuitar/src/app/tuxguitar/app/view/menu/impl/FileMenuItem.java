@@ -252,8 +252,8 @@ public class FileMenuItem extends TGMenuItem {
 	}
 
 	private void disposeHistoryFiles(){
-		for(int i = 0;i < this.historyFiles.length; i++){
-			this.historyFiles[i].dispose();
+		for (UIMenuActionItem historyFile : this.historyFiles) {
+			historyFile.dispose();
 		}
 	}
 
