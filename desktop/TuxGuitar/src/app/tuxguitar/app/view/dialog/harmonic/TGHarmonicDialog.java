@@ -173,9 +173,9 @@ public class TGHarmonicDialog {
 			harmonic.setType(allNaturalHarmonicValid ? TGEffectHarmonic.TYPE_NATURAL : TGEffectHarmonic.TYPE_ARTIFICIAL);
 		}
 
-		for(int i = 0; i < this.typeButtons.length; i ++){
-			int data = ((Integer)this.typeButtons[i].getData(TYPE_DATA)).intValue();
-			this.typeButtons[i].setSelected((data == harmonic.getType()));
+		for( UIRadioButton typeButton : this.typeButtons ){
+			int data = ((Integer) typeButton.getData(TYPE_DATA)).intValue();
+			typeButton.setSelected((data == harmonic.getType()));
 		}
 		updateCombo(harmonic);
 	}
@@ -192,9 +192,9 @@ public class TGHarmonicDialog {
 	}
 
 	private int getSelectedType(){
-		for(int i = 0; i < this.typeButtons.length; i ++){
-			if(this.typeButtons[i].isSelected()){
-				return ((Integer)this.typeButtons[i].getData(TYPE_DATA)).intValue();
+		for( UIRadioButton typeButton : this.typeButtons ){
+			if( typeButton.isSelected() ){
+				return ((Integer) typeButton.getData(TYPE_DATA)).intValue();
 			}
 		}
 		return 0;

@@ -208,9 +208,9 @@ public class TGChordCreatorUtil {
 		// then fill in the new array
 		int[] tempNotes = new int[count];
 		count = 0;
-		for (int i=0; i<this.requiredNotes.length; i++)
-			if (this.requiredNotes[i]!=-1) {
-				tempNotes[count]=this.requiredNotes[i];
+		for (int requiredNote : this.requiredNotes)
+			if (requiredNote != -1) {
+				tempNotes[count] = requiredNote;
 				count++;
 			}
 		// and substitute them
@@ -229,8 +229,8 @@ public class TGChordCreatorUtil {
 	 * expanding notes array so we don't put it twice...
 	 */
 	protected int checkForOverlapping(int checkIt) {
-		for (int i=0; i<this.expandingNotes.length; i++)
-			if (this.expandingNotes[i]==checkIt)
+		for (int expandingNote : this.expandingNotes)
+			if (expandingNote == checkIt)
 				return -1;
 		return checkIt;
 	}
@@ -447,10 +447,10 @@ public class TGChordCreatorUtil {
 			List<List<StringValue>> lastStringValueCombination = null;
 
 			// go through all the strings in one combination
-			for (int level = 0; level < currentStringCombination.size(); level++) {
+			for (Integer integer : currentStringCombination) {
 
 				// take the string index
-				int currentString = currentStringCombination.get(level).intValue();
+				int currentString = integer.intValue();
 
 				// take all the potential notes from currentString and combine
 				// them with potential notes from other strings
@@ -565,11 +565,11 @@ public class TGChordCreatorUtil {
 
 			thisLevelCombination = new ArrayList<List<StringValue>>();
 
-			for (int i = 0; i < notes.size(); i++)
-				for (int j = 0; j < lastLevelCombination.size(); j++) { // cartesian multiplication
+			for (StringValue note : notes)
+				for (List<StringValue> stringValues : lastLevelCombination) { // cartesian multiplication
 					@SuppressWarnings("unchecked")
-					List<StringValue> currentCombination = (List<StringValue>) ((ArrayList<StringValue>) lastLevelCombination.get(j)).clone();
-					currentCombination.add(notes.get(i));
+					List<StringValue> currentCombination = (List<StringValue>) ((ArrayList<StringValue>) stringValues).clone();
+					currentCombination.add(note);
 
 					// if the distance maximum between the existing frets
 					// is less than wanted, add it into potential list
@@ -1101,12 +1101,11 @@ public class TGChordCreatorUtil {
 		// penalties for not founding an expanding note
 		if (this.alteration!=0) {
 			int essentials=0, nonEssentials=0;
-			for (int i=0; i<foundExpanding.length; i++) {
-				if (foundExpanding[i]==this.ESSENTIAL_INDEX)
+			for (int fe : foundExpanding) {
+				if (fe == this.ESSENTIAL_INDEX)
 					essentials++;
-				else
-					if (foundExpanding[i]!=0)
-						nonEssentials++;
+				else if (fe != 0)
+					nonEssentials++;
 			}
 
 			if (essentials+nonEssentials==this.expandingNotes.length)
@@ -1144,15 +1143,15 @@ public class TGChordCreatorUtil {
 			List<StringValue> currentStringValue = it.next();
 			boolean foundDifferentFret = false;
 			// repeat until gone through all strings, or found something different
-			for (int i=0; i<currentStringValue.size(); i++) {
-				int currentString = currentStringValue.get(i).getString() ;
+			for (StringValue stringValue : currentStringValue) {
+				int currentString = stringValue.getString();
 				// search for the same string - if not found do nothing
-				for (int j=0; j<stringValues.size(); j++)
-				if ( stringValues.get(j).getString() == currentString) {
-					// if the frets on the same string differ, then chords are not subset/superset of each other
-					if (stringValues.get(j).getFret() != currentStringValue.get(i).getFret())
-						foundDifferentFret=true;
-				}
+				for (StringValue value : stringValues)
+					if (value.getString() == currentString) {
+						// if the frets on the same string differ, then chords are not subset/superset of each other
+						if (value.getFret() != stringValue.getFret())
+							foundDifferentFret = true;
+					}
 
 			}
 			if (!foundDifferentFret)// nothing is different

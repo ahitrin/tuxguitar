@@ -491,8 +491,7 @@ public class TGPiano {
 		Caret caret = TuxGuitar.getInstance().getTablatureEditor().getTablature().getCaret();
 
 		List<TGString> strings = caret.getTrack().getStrings();
-		for(int i = 0;i < strings.size();i ++){
-			TGString string = strings.get(i);
+		for( TGString string : strings ){
 			if(value >= string.getValue()){
 				boolean emptyString = true;
 

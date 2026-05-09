@@ -60,8 +60,8 @@ public class ChordMenuItem extends TGMenuItem {
 
 	public void disposeItems() {
 		if(this.subMenuItems != null){
-			for(int i = 0;i < this.subMenuItems.length; i++){
-				this.subMenuItems[i].dispose();
+			for( UIMenuActionItem subMenuItem : this.subMenuItems ){
+				subMenuItem.dispose();
 			}
 		}
 	}
@@ -86,8 +86,8 @@ public class ChordMenuItem extends TGMenuItem {
 		}
 		
 		this.insertChord.setEnabled(!running);
-		for(int i = 0;i < this.subMenuItems.length; i++){
-			this.subMenuItems[i].setEnabled(!running);
+		for( UIMenuActionItem subMenuItem : this.subMenuItems ){
+			subMenuItem.setEnabled(!running);
 		}
 	}
 
